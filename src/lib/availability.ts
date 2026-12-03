@@ -57,7 +57,7 @@ export function checkAvailability(input: CheckInput): CheckResult {
     return {
       status: "unavailable",
       reason: "duration",
-      message: `Requested duration is ${duration} minutes. Maximum allowed is ${MAX_BOOKING_MINUTES} minutes.`,
+      message: `Requested duration is ${duration} minutes. Maximum allowed is ${MAX_BOOKING_MINUTES} minutes. Please reduce your booking duration by ${duration - MAX_BOOKING_MINUTES} minute(s) and try again.`,
     };
   }
 

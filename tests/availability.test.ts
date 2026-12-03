@@ -86,3 +86,31 @@ describe("checkAvailability", () => {
     assert.deepEqual(existing, before);
   });
 });
+
+describe("Duration validation regression", () => {
+  it("rejects 121 minutes with actionable feedback", () => {
+    const result = checkAvailability(
+      request({ start: 660, end: 781 })
+    );
+
+    assert.equal(result.status, "unavailable");
+
+    if (result.status === "unavailable") {
+      assert.equal(result.reason, "duration");
+    }
+
+    assert.equal(
+      result.message,
+      "Requested duration is 121 minutes. Maximum allowed is 120 minutes. Please reduce your booking duration by 1 minute(s) and try again."
+    );
+  });
+
+  it("rejects a request with zero duration", () => {
+    const result = checkAvailability(
+      request({ start: 660, end: 660 })
+    );
+
+    assert.equal(result.status, "unavailable");
+    assert.match(result.message, /Invalid time range/);
+  });
+});
